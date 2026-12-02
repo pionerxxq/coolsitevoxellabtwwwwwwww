@@ -1,0 +1,12 @@
+node_modules/
+.env
+*.db
+*.db-shm
+*.db-wal
+voxella.sqlite
+voxella.sqlite-shm
+voxella.sqlite-wal
+sessions.sqlite
+sessions.sqlite-shm
+sessions.sqlite-wal
+data/
