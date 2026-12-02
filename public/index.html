@@ -501,20 +501,79 @@ body.light-mode .nav-center { background:rgba(30,20,60,.04); }
                 <details class="faq-item"><summary>Можно ли скачать клиент?</summary><p>Ссылки на реальные установочные файлы пока не подключены. Добавьте проверенный HTTPS-адрес релиза перед публикацией.</p></details>
             </div>
         </section>
-    
-        <section class="page hidden" id="page-admin">
-          <div class="admin-wrap">
-            <div class="admin-head"><div><span class="eyebrow">CONTROL CENTER</span><h1>Панель администратора</h1><p>Пользователи, лицензии и журнал авторизаций</p></div><button class="action-btn" id="adminRefresh">Обновить</button></div>
+    </main>
+
+    <!-- АДМИН-ПАНЕЛЬ (отдельная страница, НЕ внутри #page-home) -->
+    <main class="page hidden" id="page-admin">
+        <div class="admin-wrap">
+            <div class="admin-head">
+                <div>
+                    <span class="eyebrow">CONTROL CENTER</span>
+                    <h1>Панель администратора</h1>
+                    <p>Пользователи, лицензии и журнал авторизаций</p>
+                </div>
+                <button class="action-btn" id="adminRefresh">Обновить</button>
+            </div>
             <div class="admin-stats" id="adminStats"></div>
             <div class="admin-grid">
-              <section class="admin-card"><h2>Пользователи</h2><input id="adminSearch" class="auth-input" placeholder="Поиск по нику или email"><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Пользователь</th><th>Роль</th><th>Статус</th><th>Регистрация</th><th>Действия</th></tr></thead><tbody id="adminUsers"></tbody></table></div></section>
-              <section class="admin-card"><h2>Выдать лицензию</h2><label>Пользователь</label><select id="licenseUser" class="auth-input"></select><label>Срок действия</label><select id="licenseDuration" class="auth-input"><option value="0">Навсегда</option><option value="30">30 дней</option><option value="90">90 дней</option><option value="365">365 дней</option></select><button class="auth-btn" id="issueLicense">Создать ключ</button><div id="issuedKey" class="issued-key"></div></section>
-              <section class="admin-card"><h2>Выдать подписку напрямую</h2><label>Пользователь</label><select id="subscriptionUser" class="auth-input"></select><label>Срок подписки</label><select id="subscriptionDuration" class="auth-input"><option value="0">Навсегда</option><option value="30">30 дней</option><option value="90">90 дней</option><option value="365">365 дней</option></select><button class="auth-btn" id="grantSubscription">Выдать подписку</button><div id="subscriptionResult" class="issued-key"></div></section>\n              <section class="admin-card"><h2>Выданные лицензии / подписки</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Ключ</th><th>Статус</th><th>Владелец</th><th>Действие</th></tr></thead><tbody id="adminLicenses"></tbody></table></div></section>
-              <section class="admin-card"><h2>История входов</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Время</th><th>Пользователь</th><th>Результат</th><th>IP</th></tr></thead><tbody id="adminLogins"></tbody></table></div></section>
+                <section class="admin-card">
+                    <h2>Пользователи</h2>
+                    <input id="adminSearch" class="auth-input" placeholder="Поиск по нику или email">
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead><tr><th>Пользователь</th><th>Роль</th><th>Статус</th><th>Регистрация</th><th>Действия</th></tr></thead>
+                            <tbody id="adminUsers"></tbody>
+                        </table>
+                    </div>
+                </section>
+                <section class="admin-card">
+                    <h2>Выдать лицензию</h2>
+                    <label>Пользователь</label>
+                    <select id="licenseUser" class="auth-input"></select>
+                    <label>Срок действия</label>
+                    <select id="licenseDuration" class="auth-input">
+                        <option value="0">Навсегда</option>
+                        <option value="30">30 дней</option>
+                        <option value="90">90 дней</option>
+                        <option value="365">365 дней</option>
+                    </select>
+                    <button class="auth-btn" id="issueLicense">Создать ключ</button>
+                    <div id="issuedKey" class="issued-key"></div>
+                </section>
+                <section class="admin-card">
+                    <h2>Выдать подписку напрямую</h2>
+                    <label>Пользователь</label>
+                    <select id="subscriptionUser" class="auth-input"></select>
+                    <label>Срок подписки</label>
+                    <select id="subscriptionDuration" class="auth-input">
+                        <option value="0">Навсегда</option>
+                        <option value="30">30 дней</option>
+                        <option value="90">90 дней</option>
+                        <option value="365">365 дней</option>
+                    </select>
+                    <button class="auth-btn" id="grantSubscription">Выдать подписку</button>
+                    <div id="subscriptionResult" class="issued-key"></div>
+                </section>
+                <section class="admin-card">
+                    <h2>Выданные лицензии / подписки</h2>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead><tr><th>Ключ</th><th>Статус</th><th>Владелец</th><th>Действие</th></tr></thead>
+                            <tbody id="adminLicenses"></tbody>
+                        </table>
+                    </div>
+                </section>
+                <section class="admin-card">
+                    <h2>История входов</h2>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead><tr><th>Время</th><th>Пользователь</th><th>Результат</th><th>IP</th></tr></thead>
+                            <tbody id="adminLogins"></tbody>
+                        </table>
+                    </div>
+                </section>
             </div>
-          </div>
-        </section>
-
+        </div>
     </main>
 
     <!-- ПОЛИТИКА -->
